@@ -7,9 +7,13 @@
   },
   "scripts": {
     "check": "node scripts/check-repo-guards.mjs",
-    "test:hub": "npm test --prefix apps/instacertify-hub",
-    "test:portal": "npm test --prefix apps/customer-portal",
-    "test:app": "yarn --cwd apps/instacertify-twenty-app test:unit",
+    "lint": "npm run lint --prefix packages/shared && npm run lint --prefix apps/hub && npm run lint --prefix apps/portal && yarn --cwd apps/twenty-app lint",
+    "typecheck": "npm run typecheck --prefix packages/shared && npm run typecheck --prefix apps/hub && npm run typecheck --prefix apps/portal && yarn --cwd apps/twenty-app typecheck",
+    "test": "npm test --prefix packages/shared && npm test --prefix apps/hub && npm test --prefix apps/portal && yarn --cwd apps/twenty-app test:unit",
+    "test:shared": "npm test --prefix packages/shared",
+    "test:hub": "npm test --prefix apps/hub",
+    "test:portal": "npm test --prefix apps/portal",
+    "test:app": "yarn --cwd apps/twenty-app test:unit",
     "dev": "docker compose -f infra/docker-compose.yml --env-file .env up --build -d"
   }
 }

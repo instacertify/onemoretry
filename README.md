@@ -4,9 +4,11 @@ Certification and compliance CRM for Instacertify Labs. Twenty (pinned to **v2.7
 
 | Folder | What it is |
 | --- | --- |
-| `apps/instacertify-twenty-app` | Twenty app (objects and screens). Phase 0 is the shell only. |
-| `apps/instacertify-hub` | NestJS service for integrations, the portal API, and jobs. |
-| `apps/customer-portal` | Customer pages. They will talk only to the Hub. |
+| `apps/twenty-app` | Twenty app (objects and screens). Phase 0 is the shell only. |
+| `apps/hub` | NestJS service for integrations, the portal API, and jobs. |
+| `apps/portal` | Customer pages. They will talk only to the Hub. |
+| `packages/shared` | Shared brand tokens, money, status names and portal DTO stubs. |
+| `docs/MASTER_INSTRUCTIONS.md` | The build steps. Do one step, then stop. |
 | `infra` | Docker Compose for dev, staging and production. |
 | `docs` | The build brief, decisions, runbook and API notes. |
 
