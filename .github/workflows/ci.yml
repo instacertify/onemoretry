@@ -75,8 +75,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: apps/instacertify-twenty-app/.nvmrc
-          cache: yarn
-          cache-dependency-path: apps/instacertify-twenty-app/yarn.lock
       - name: Enable Yarn 4
         run: |
           npm install -g corepack
