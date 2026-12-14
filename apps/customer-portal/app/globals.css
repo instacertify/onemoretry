@@ -1,0 +1,68 @@
+:root {
+  color-scheme: light;
+  --blue: #0b4f8a;
+  --orange: #f26b1d;
+  --ink: #1c2430;
+  --paper: #f7f4ef;
+  --card: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgb(242 107 29 / 18%), transparent 28rem),
+    linear-gradient(160deg, var(--paper), #fff);
+}
+
+main {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.mark {
+  display: inline-flex;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.mark span {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 0.3rem;
+}
+
+.mark span:first-child {
+  background: var(--blue);
+}
+
+.mark span:last-child {
+  background: var(--orange);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+}
+
+.card {
+  margin-top: 2rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--card);
+  border-top: 4px solid var(--orange);
+  border-radius: 0.8rem;
+  box-shadow: 0 12px 40px rgb(11 79 138 / 8%);
+}

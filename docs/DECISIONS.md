@@ -1,0 +1,55 @@
+# Decisions
+
+Recorded 14 December 2026 (IST). Phase 0 only. Later phases add their own entries.
+
+## D001 — Twenty version
+
+Checked on 14 December 2026:
+
+- Newest published GitHub Release that is not a draft and not a pre-release: [`twenty/v2.70.0`](https://github.com/twentyhq/twenty/releases/tag/twenty/v2.70.0), published 7 December 2026, 9:58 PM IST.
+- npm package `twenty` at that time: `2.70.0`.
+- Docker image used by the release: `twentycrm/twenty:v2.70.0`.
+- A git tag `twenty/v2.71.0` exists and Docker Hub `latest` currently points at the same image as `v2.71.0`. There is no GitHub Release for v2.71.0. The tag's own commit says that tag had a failed upgrade and was meant to be deleted and cut again.
+
+**Decision:** Pin the CRM to Twenty **v2.70.0**. The compose file uses `twentycrm/twenty:v2.70.0`. The Twenty app was created with CLI `twenty@2.70.0`, and `twenty-sdk`, `twenty-client-sdk` and `twenty-ui` are `2.70.0`. Do not use `latest` or `main`.
+
+**Why the Twenty source is not copied into this repo:** The brief forbids edits inside Twenty's own packages. Twenty's current self-host guide runs the Docker image. Keeping the source out of this repo means nobody can edit it by accident. An upgrade is a tag change in `infra/docker-compose.yml` plus a new entry in this file, after you agree.
+
+Docs read before this pin: [Docker Compose](https://docs.twenty.com/developers/self-host/capabilities/docker-compose) and [App quick start](https://docs.twenty.com/developers/extend/apps/getting-started/quick-start). `create-twenty-app` is retired. The command is `twenty app init`.
+
+## D002 — One Postgres server, two databases
+
+Postgres 16, the same major version as the v2.70.0 compose file. Twenty uses the database named `default`. The Hub uses a separate database named `hub`, schema `hub`. The Hub does not write into Twenty's database. Hub schema changes are SQL files in `apps/instacertify-hub/migrations`.
+
+## D003 — Redis
+
+Redis 8, as in the v2.70.0 compose file. Append-only persistence is turned on so later Hub jobs are not wiped by a restart. Hub queues will use the prefix `instacertify-hub`. Phase 0 does not run jobs.
+
+## D004 — Admin account
+
+The seed calls Twenty's public metadata API, `POST /metadata`. In v2.70 that is the sign-up path. `POST /graphql` rejects those calls when nobody is logged in (Twenty issue 30915).
+
+From the v2.70 server source:
+
+1. `checkUserExists`.
+2. If that email already has a workspace, stop. The password is not sent to any update.
+3. If the email is new, `signUp` then `signUpInNewWorkspace` with the name `Instacertify`. The first user is Twenty's server admin (`canAccessFullAdminPanel`). The workspace creator receives Twenty's Admin role when the worker finishes creating the workspace.
+4. If the email exists but has no workspace, the script signs in with the password from `.env` only to finish the workspace. If that sign-in fails, it stops and leaves the password as it is.
+
+The script refuses the example password `replace_with_a_long_random_password`.
+
+Email verification is left off (`IS_EMAIL_VERIFICATION_REQUIRED=false`) so you can log in without a mail server in Phase 0.
+
+## D005 — File storage
+
+MinIO's community Docker images are no longer published (source-only since late 2025, and the old public images were removed from Docker Hub and quay.io). Phase 0 dev therefore uses Twenty's local disk, which is the official compose default and stays inside the Docker volume.
+
+Staging and production examples expect a private S3-compatible bucket (Cloudflare R2, or a MinIO image you build or license yourself). Each environment has its own bucket name in its env file. Do not start staging with the `replace_me` storage values.
+
+## D006 — Colours
+
+The brief does not give hex codes. The portal uses provisional blue `#0B4F8A` and orange `#F26B1D` until you confirm the brand guide. Twenty's own screens are not restyled.
+
+## D007 — What Phase 0 does not include
+
+No custom CRM objects, no lead ingest, no Zoho, no quotes, no customer quote page. Those are later phases. Phase 1 does not start until you say Phase 0 is accepted.

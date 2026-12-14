@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - run: node scripts/check-repo-guards.mjs
+
+  hub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+          cache: npm
+          cache-dependency-path: apps/instacertify-hub/package-lock.json
+      - name: Install
+        working-directory: apps/instacertify-hub
+        run: npm ci
+      - name: Lint
+        working-directory: apps/instacertify-hub
+        run: npm run lint
+      - name: Typecheck
+        working-directory: apps/instacertify-hub
+        run: npm run typecheck
+      - name: Test
+        working-directory: apps/instacertify-hub
+        run: npm test
+
+  portal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+          cache: npm
+          cache-dependency-path: apps/customer-portal/package-lock.json
+      - name: Install
+        working-directory: apps/customer-portal
+        run: npm ci
+      - name: Lint
+        working-directory: apps/customer-portal
+        run: npm run lint
+      - name: Typecheck
+        working-directory: apps/customer-portal
+        run: npm run typecheck
+      - name: Test
+        working-directory: apps/customer-portal
+        run: npm test
+      - name: Build
+        working-directory: apps/customer-portal
+        run: npm run build
+
+  twenty-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/instacertify-twenty-app/.nvmrc
+          cache: yarn
+          cache-dependency-path: apps/instacertify-twenty-app/yarn.lock
+      - name: Enable Yarn 4
+        run: |
+          npm install -g corepack
+          corepack enable
+          corepack prepare yarn@4.18.1 --activate
+      - name: Install
+        working-directory: apps/instacertify-twenty-app
+        run: yarn install --immutable
+      - name: Lint
+        working-directory: apps/instacertify-twenty-app
+        run: yarn lint
+      - name: Typecheck
+        working-directory: apps/instacertify-twenty-app
+        run: yarn typecheck
+      - name: Unit tests
+        working-directory: apps/instacertify-twenty-app
+        run: yarn test:unit
