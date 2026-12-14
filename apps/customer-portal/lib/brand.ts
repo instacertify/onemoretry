@@ -1,9 +1,12 @@
 export const brand = {
   name: "Instacertify",
-  blue: "#0B4F8A",
-  orange: "#F26B1D",
+  tagline: "certifications made simple",
+  blue: "#065175",
+  orange: "#EC691F",
   ink: "#1C2430",
   paper: "#F7F4EF",
+  logo: "/brand/instacertify-logo.png",
+  mark: "/brand/instacertify-mark.png",
 } as const;
 
 export const phaseZeroMessage =

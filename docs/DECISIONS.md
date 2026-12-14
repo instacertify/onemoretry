@@ -46,9 +46,11 @@ MinIO's community Docker images are no longer published (source-only since late 
 
 Staging and production examples expect a private S3-compatible bucket (Cloudflare R2, or a MinIO image you build or license yourself). Each environment has its own bucket name in its env file. Do not start staging with the `replace_me` storage values.
 
-## D006 — Colours
+## D006 — Logo and colours
 
-The brief does not give hex codes. The portal uses provisional blue `#0B4F8A` and orange `#F26B1D` until you confirm the brand guide. Twenty's own screens are not restyled.
+The owner supplied the wordmark and the round mark on 14 December 2026. The customer portal shows the wordmark, and the browser icon is the round mark (`apps/customer-portal/app/icon.png`).
+
+Colours are taken from that wordmark: blue `#065175` and orange `#EC691F`. Twenty's own screens are not restyled.
 
 ## D007 — What Phase 0 does not include
 

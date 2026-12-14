@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: brand.name,
-  description: "Instacertify customer portal",
+  description: `${brand.name} customer portal. ${brand.tagline}`,
   robots: { index: false, follow: false },
 };
 
