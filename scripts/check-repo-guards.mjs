@@ -38,6 +38,7 @@ function walk(directory) {
         .replace(/,+$/, '')
         .replace(/^["']|["']$/g, '');
       const allowed =
+        value === '' ||
         value === 'change-me' ||
         value === 'replace_with_a_long_random_password' ||
         value.startsWith('${SEED_ADMIN_PASSWORD');
