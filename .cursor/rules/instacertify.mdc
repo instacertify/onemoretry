@@ -1,0 +1,16 @@
+---
+description: Always-on rules for Instacertify CRM
+alwaysApply: true
+---
+- Source of truth: docs/MASTER_INSTRUCTIONS.md. Do only the current step; then report (Part E) and STOP.
+- Never fork or edit Twenty source. Customize only via apps/twenty-app (Twenty SDK), apps/hub, apps/portal.
+- Read https://docs.twenty.com/llms.txt and the relevant pages before using any Twenty SDK/API feature. Never guess.
+- Pinned versions only. Record decisions in docs/DECISIONS.md.
+- Separate dev/staging/prod. Never use the production Zoho org outside production.
+- All schema changes versioned (Twenty App definitions / Prisma migrations). No manual DB edits.
+- Tests for every change; CI green; the portal leak test must always pass.
+- No secrets in code, tests, logs or commits. Admin = nikhil@instacertify.com, password only from SEED_ADMIN_PASSWORD in .env.
+- Portal → Hub /api/v1/portal/* only, allow-list DTOs. Never expose 🔒 fields (costs, purchase price, margin, lab, internal notes).
+- INR primary; decimal money math; FY April–March numbering; IST timezone.
+- Every record links to a Company. Audit-log all changes, shares, freezes, exports, credential reveals.
+- Unclear business rule → ask Nikhil. Don't invent.

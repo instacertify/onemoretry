@@ -19,7 +19,7 @@ Docs read before this pin: [Docker Compose](https://docs.twenty.com/developers/s
 
 ## D002 — One Postgres server, two databases
 
-Postgres 16, the same major version as the v2.70.0 compose file. Twenty uses the database named `default`. The Hub uses a separate database named `hub`, schema `hub`. The Hub does not write into Twenty's database. Hub schema changes are SQL files in `apps/instacertify-hub/migrations`.
+Postgres 16, the same major version as the v2.70.0 compose file. Twenty uses the database named `default`. The Hub uses a separate database named `hub`, schema `hub`. The Hub does not write into Twenty's database. Hub schema changes are SQL files in `apps/hub/migrations`. Step 4 moves new tables to Prisma migrations.
 
 ## D003 — Redis
 
@@ -48,10 +48,20 @@ Staging and production examples expect a private S3-compatible bucket (Cloudflar
 
 ## D006 — Logo and colours
 
-The owner supplied the wordmark and the round mark on 14 December 2026. The customer portal shows the wordmark, and the browser icon is the round mark (`apps/customer-portal/app/icon.png`).
+The owner supplied the wordmark and the round mark on 14 December 2026. The customer portal shows the wordmark, and the browser icon is the round mark (`apps/portal/app/icon.png`).
 
 Colours are taken from that wordmark: blue `#065175` and orange `#EC691F`. Twenty's own screens are not restyled.
 
+## D008 — Master instructions and folder names
+
+On 14 December 2026 the owner supplied `docs/MASTER_INSTRUCTIONS.md`. That file is the source of truth for the build steps. The earlier brief stays in the repo as history.
+
+The apps were renamed to the names in that file: `apps/twenty-app`, `apps/hub`, `apps/portal`. `packages/shared` holds the Step 1 stubs. Twenty is still the pinned image `twentycrm/twenty:v2.70.0`. `create-twenty-app` is retired in that release, so the app was created with `twenty app init` (recorded in D001).
+
+Dev compose is still one file, `infra/docker-compose.yml`, until Step 2 splits it. Community MinIO images are still not used (D005). Step 2 will not add MinIO unless you say to use a private image.
+
+The example admin password stays `change-me` so the seed can refuse an unfilled file. Part G shows that line blank. Both a blank password and `change-me` are refused.
+
 ## D007 — What Phase 0 does not include
 
-No custom CRM objects, no lead ingest, no Zoho, no quotes, no customer quote page. Those are later phases. Phase 1 does not start until you say Phase 0 is accepted.
+No custom CRM objects, no lead ingest, no Zoho, no quotes, no customer quote page. Those are later steps in `docs/MASTER_INSTRUCTIONS.md`. Step 2 does not start until you say to proceed.

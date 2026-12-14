@@ -1,6 +1,8 @@
 # How to run Instacertify CRM
 
-This is Phase 0: Twenty, the Hub, and an empty customer portal. You can log in as admin. There are no leads or quotes yet.
+The build steps are in `docs/MASTER_INSTRUCTIONS.md`. Step 1 is done. Step 2 starts only when you say to proceed.
+
+This is the foundation: Twenty, the Hub, and an empty customer portal. You can log in as admin. There are no leads or quotes yet.
 
 Times below are India time (IST, UTC+5:30) when a clock time is given. Backup folder names use UTC on purpose so they sort the same on every server.
 
@@ -70,16 +72,19 @@ This Phase 0 build was not deployed to a VPS from the coding environment. Docker
 ## Tests
 
 ```bash
-npm ci --prefix apps/instacertify-hub
-npm test --prefix apps/instacertify-hub
-npm run lint --prefix apps/instacertify-hub
-npm run typecheck --prefix apps/instacertify-hub
+npm ci --prefix apps/hub
+npm test --prefix apps/hub
+npm run lint --prefix apps/hub
+npm run typecheck --prefix apps/hub
 
-npm ci --prefix apps/customer-portal
-npm test --prefix apps/customer-portal
-npm run build --prefix apps/customer-portal
+npm ci --prefix apps/portal
+npm test --prefix apps/portal
+npm run build --prefix apps/portal
 
-cd apps/instacertify-twenty-app
+npm ci --prefix packages/shared
+npm test --prefix packages/shared
+
+cd apps/twenty-app
 yarn install --immutable
 yarn test:unit
 ```
@@ -109,7 +114,7 @@ Reply that Phase 0 is accepted when those five are true. Phase 1 (customers and 
 After you can log in, the app shell can be installed with the Twenty CLI (`twenty@2.70.0`):
 
 ```bash
-cd apps/instacertify-twenty-app
+cd apps/twenty-app
 twenty auth login --url http://localhost:3000 --name dev --use
 twenty app apply --create
 ```

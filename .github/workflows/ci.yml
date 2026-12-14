@@ -21,6 +21,28 @@ jobs:
           node-version: "24.24.0"
       - run: node scripts/check-repo-guards.mjs
 
+  shared:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+          cache: npm
+          cache-dependency-path: packages/shared/package-lock.json
+      - name: Install
+        working-directory: packages/shared
+        run: npm ci
+      - name: Lint
+        working-directory: packages/shared
+        run: npm run lint
+      - name: Typecheck
+        working-directory: packages/shared
+        run: npm run typecheck
+      - name: Test
+        working-directory: packages/shared
+        run: npm test
+
   hub:
     runs-on: ubuntu-latest
     steps:
@@ -29,18 +51,18 @@ jobs:
         with:
           node-version: "24.24.0"
           cache: npm
-          cache-dependency-path: apps/instacertify-hub/package-lock.json
+          cache-dependency-path: apps/hub/package-lock.json
       - name: Install
-        working-directory: apps/instacertify-hub
+        working-directory: apps/hub
         run: npm ci
       - name: Lint
-        working-directory: apps/instacertify-hub
+        working-directory: apps/hub
         run: npm run lint
       - name: Typecheck
-        working-directory: apps/instacertify-hub
+        working-directory: apps/hub
         run: npm run typecheck
       - name: Test
-        working-directory: apps/instacertify-hub
+        working-directory: apps/hub
         run: npm test
 
   portal:
@@ -51,21 +73,21 @@ jobs:
         with:
           node-version: "24.24.0"
           cache: npm
-          cache-dependency-path: apps/customer-portal/package-lock.json
+          cache-dependency-path: apps/portal/package-lock.json
       - name: Install
-        working-directory: apps/customer-portal
+        working-directory: apps/portal
         run: npm ci
       - name: Lint
-        working-directory: apps/customer-portal
+        working-directory: apps/portal
         run: npm run lint
       - name: Typecheck
-        working-directory: apps/customer-portal
+        working-directory: apps/portal
         run: npm run typecheck
       - name: Test
-        working-directory: apps/customer-portal
+        working-directory: apps/portal
         run: npm test
       - name: Build
-        working-directory: apps/customer-portal
+        working-directory: apps/portal
         run: npm run build
 
   twenty-app:
@@ -74,21 +96,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version-file: apps/instacertify-twenty-app/.nvmrc
+          node-version-file: apps/twenty-app/.nvmrc
       - name: Enable Yarn 4
         run: |
           npm install -g corepack
           corepack enable
           corepack prepare yarn@4.18.1 --activate
       - name: Install
-        working-directory: apps/instacertify-twenty-app
+        working-directory: apps/twenty-app
         run: yarn install --immutable
       - name: Lint
-        working-directory: apps/instacertify-twenty-app
+        working-directory: apps/twenty-app
         run: yarn lint
       - name: Typecheck
-        working-directory: apps/instacertify-twenty-app
+        working-directory: apps/twenty-app
         run: yarn typecheck
       - name: Unit tests
-        working-directory: apps/instacertify-twenty-app
+        working-directory: apps/twenty-app
         run: yarn test:unit

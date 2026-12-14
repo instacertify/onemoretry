@@ -1,5 +1,7 @@
 # Instacertify CRM — Build Brief for the Coding Agent
 
+> Superseded by `docs/MASTER_INSTRUCTIONS.md`. Follow that file. The folder names below are the earlier ones (`apps/twenty-app`, `apps/hub`, `apps/portal`).
+
 > **Put this file at `docs/BUILD_BRIEF.md` in the repo.** Read it fully before writing any code.
 > Work **one phase at a time** (Section 12). Do not start a phase until the previous phase's acceptance tests pass and the owner has signed off.
 
