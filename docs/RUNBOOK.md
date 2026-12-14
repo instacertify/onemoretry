@@ -18,7 +18,7 @@ From the project folder:
 bash infra/scripts/init-env.sh
 ```
 
-That creates `.env` and fills the database password and Twenty's encryption key. It does not print them.
+That creates `.env` and fills the database password, Twenty's encryption key, and the Hub vault key. It does not print them.
 
 Open `.env` and set `SEED_ADMIN_PASSWORD` to a password only you know. Leave the email as `nikhil@instacertify.com` unless you want a different admin address.
 
@@ -33,7 +33,7 @@ The first start downloads Twenty and can take several minutes. Twenty also build
 Check the Hub:
 
 ```bash
-curl http://127.0.0.1:3001/health
+curl http://127.0.0.1:4000/health
 ```
 
 You want `"status":"ok"`. The database and redis lines should also say `"ok"` once those containers are up.
@@ -42,7 +42,7 @@ Open the CRM at [http://localhost:3000](http://localhost:3000). Sign in with `ni
 
 If the login says the workspace is not ready, wait two minutes and try again. Do not run the seed a second time to "fix" a password. A second run will not change a password you already set.
 
-The customer portal shell is at [http://localhost:3002](http://localhost:3002). It is a holding page. It does not show quotes.
+The customer portal shell is at [http://localhost:3100](http://localhost:3100). It is a holding page. It does not show quotes.
 
 ## If you need to create the admin again
 
@@ -98,8 +98,8 @@ A real dump is `bash infra/scripts/backup-postgres.sh` from the project folder, 
 
 1. Log in to the CRM as `nikhil@instacertify.com`.
 2. Change your password in Twenty, then run the seed again. Your new password must still work. The script must not put the old one back.
-3. Open `http://127.0.0.1:3001/health` and confirm `"status":"ok"`.
-4. Open `http://127.0.0.1:3002` and confirm it is only the holding page.
+3. Open `http://127.0.0.1:4000/health` and confirm `"status":"ok"`.
+4. Open `http://127.0.0.1:3100` and confirm it is only the holding page.
 5. Confirm CI on the pull request is green.
 
 Reply that Phase 0 is accepted when those five are true. Phase 1 (customers and leads) waits for that.

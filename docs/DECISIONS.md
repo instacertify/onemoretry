@@ -36,7 +36,7 @@ From the v2.70 server source:
 3. If the email is new, `signUp` then `signUpInNewWorkspace` with the name `Instacertify`. The first user is Twenty's server admin (`canAccessFullAdminPanel`). The workspace creator receives Twenty's Admin role when the worker finishes creating the workspace.
 4. If the email exists but has no workspace, the script signs in with the password from `.env` only to finish the workspace. If that sign-in fails, it stops and leaves the password as it is.
 
-The script refuses the example password `replace_with_a_long_random_password`.
+The script refuses the example password `change-me`.
 
 Email verification is left off (`IS_EMAIL_VERIFICATION_REQUIRED=false`) so you can log in without a mail server in Phase 0.
 

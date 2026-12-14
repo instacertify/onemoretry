@@ -43,7 +43,7 @@ describe("seedTwentyAdmin", () => {
     expect(() =>
       readSeedConfig({
         SEED_ADMIN_EMAIL: EMAIL,
-        SEED_ADMIN_PASSWORD: "replace_with_a_long_random_password",
+        SEED_ADMIN_PASSWORD: "change-me",
         TWENTY_SERVER_URL: "http://localhost:3000",
       }),
     ).toThrow(expect.objectContaining({ code: "PLACEHOLDER_PASSWORD" }));

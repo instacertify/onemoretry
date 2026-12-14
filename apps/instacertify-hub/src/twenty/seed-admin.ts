@@ -33,7 +33,10 @@ export type MetadataClient = {
   request(input: MetadataRequest): Promise<GraphqlResponse>;
 };
 
-const PLACEHOLDER_PASSWORD = "replace_with_a_long_random_password";
+const PLACEHOLDER_PASSWORDS = new Set([
+  "change-me",
+  "replace_with_a_long_random_password",
+]);
 
 const CHECK_USER = `
   query CheckUserExists($email: String!) {
@@ -132,7 +135,7 @@ export function assertSeedCredentials(email: string, password: string): void {
       "MISSING_PASSWORD",
     );
   }
-  if (password === PLACEHOLDER_PASSWORD) {
+  if (PLACEHOLDER_PASSWORDS.has(password)) {
     throw new SeedAdminError(
       "SEED_ADMIN_PASSWORD is still the example placeholder. Set a real password in .env.",
       "PLACEHOLDER_PASSWORD",

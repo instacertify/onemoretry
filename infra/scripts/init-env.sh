@@ -35,5 +35,6 @@ replace_placeholder() {
 
 replace_placeholder "PG_DATABASE_PASSWORD" "replace_me_with_openssl_rand_hex_32" "$(openssl rand -hex 32)"
 replace_placeholder "ENCRYPTION_KEY" "replace_me_with_openssl_rand_base64_32" "$(openssl rand -base64 32)"
+replace_placeholder "VAULT_KEY" "" "$(openssl rand -base64 32)"
 
 echo "Open .env and set SEED_ADMIN_PASSWORD. Do not commit .env."
