@@ -65,3 +65,11 @@ The example admin password stays `change-me` so the seed can refuse an unfilled 
 ## D007 — What Phase 0 does not include
 
 No custom CRM objects, no lead ingest, no Zoho, no quotes, no customer quote page. Those are later steps in `docs/MASTER_INSTRUCTIONS.md`. Step 2 does not start until you say to proceed.
+
+## D009 — Operating model taken from the live desk
+
+On 14 December 2026 the live desk at `https://next.instacertify.com/desk/instacertify-home` was read. `docs/OPERATING_MODEL.md` is the shape for leads, laboratories, testing, the quotation library, and the quotation print.
+
+The old desk is not modified. Its login is not stored in this repo. Trial laboratory rows and the duplicate OHM row are not copied. Lead status becomes the single pipeline list. Quotation headings live on the template unless a quote overrides one. One print layout replaces the three Jinja formats, using the same section wording. Customer passwords are not stored on the company.
+
+Steps 6, 7, 9, 11, 18, 19, and 20 follow that file. Those steps are not started by this decision.
