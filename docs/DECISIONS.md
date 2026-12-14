@@ -48,9 +48,9 @@ Staging and production examples expect a private S3-compatible bucket (Cloudflar
 
 ## D006 — Logo and colours
 
-The owner supplied the wordmark and the round mark on 14 December 2026. The customer portal shows the wordmark, and the browser icon is the round mark (`apps/portal/app/icon.png`).
+The owner supplied the wordmark and the round mark on 14 December 2026, and later the same day replaced both files with the final artwork. The customer portal shows the wordmark, and the browser icon is the round mark (`apps/portal/app/icon.png`).
 
-Colours are taken from that wordmark: blue `#065175` and orange `#EC691F`. Twenty's own screens are not restyled.
+Colours sampled from the replacement wordmark are still blue `#065175` and orange `#EC691F`. Twenty's own screens are not restyled.
 
 ## D008 — Master instructions and folder names
 
