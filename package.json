@@ -1,0 +1,15 @@
+{
+  "name": "instacertify-crm",
+  "private": true,
+  "description": "Instacertify CRM. Twenty is pinned and not modified. Business logic lives in the apps.",
+  "engines": {
+    "node": ">=24.5.0"
+  },
+  "scripts": {
+    "check": "node scripts/check-repo-guards.mjs",
+    "test:hub": "npm test --prefix apps/instacertify-hub",
+    "test:portal": "npm test --prefix apps/customer-portal",
+    "test:app": "yarn --cwd apps/instacertify-twenty-app test:unit",
+    "dev": "docker compose -f infra/docker-compose.yml --env-file .env up --build -d"
+  }
+}

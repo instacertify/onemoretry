@@ -1,0 +1,17 @@
+# Example only. Replace the certificate paths on the server.
+# Staging uses ports 3100, 3101 and 3102. See infra/env/staging.env.example.
+
+crm.instacertify.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	reverse_proxy 127.0.0.1:3000
+}
+
+hub.instacertify.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	reverse_proxy 127.0.0.1:3001
+}
+
+portal.instacertify.com {
+	tls /etc/caddy/origin.pem /etc/caddy/origin.key
+	reverse_proxy 127.0.0.1:3002
+}

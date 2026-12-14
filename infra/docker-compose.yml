@@ -1,0 +1,170 @@
+# Twenty services follow the official compose from tag twenty/v2.70.0:
+# https://github.com/twentyhq/twenty/blob/twenty/v2.70.0/packages/twenty-docker/docker-compose.yml
+# The image tag is pinned. Do not change it to latest or main.
+# Dev, staging and production use this same file with different env files
+# and different COMPOSE_PROJECT_NAME values, so their databases stay separate.
+
+name: ${COMPOSE_PROJECT_NAME:-instacertify-dev}
+
+x-twenty-env: &twenty-env
+  PG_DATABASE_URL: postgres://${PG_DATABASE_USER:-postgres}:${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD}@db:5432/${PG_DATABASE_NAME:-default}
+  SERVER_URL: ${SERVER_URL:?Set SERVER_URL}
+  REDIS_URL: redis://redis:6379
+  STORAGE_TYPE: ${STORAGE_TYPE:-local}
+  STORAGE_S3_REGION: ${STORAGE_S3_REGION:-}
+  STORAGE_S3_NAME: ${STORAGE_S3_NAME:-}
+  STORAGE_S3_ENDPOINT: ${STORAGE_S3_ENDPOINT:-}
+  STORAGE_S3_ACCESS_KEY_ID: ${STORAGE_S3_ACCESS_KEY_ID:-}
+  STORAGE_S3_SECRET_ACCESS_KEY: ${STORAGE_S3_SECRET_ACCESS_KEY:-}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY}
+  IS_EMAIL_VERIFICATION_REQUIRED: ${IS_EMAIL_VERIFICATION_REQUIRED:-false}
+
+services:
+  server:
+    image: twentycrm/twenty:v2.70.0
+    stop_grace_period: 120s
+    volumes:
+      - server-local-data:/app/packages/twenty-server/.local-storage
+    ports:
+      - "127.0.0.1:${TWENTY_HTTP_PORT:-3000}:3000"
+    environment:
+      <<: *twenty-env
+      NODE_PORT: 3000
+      DISABLE_DB_MIGRATIONS: ${DISABLE_DB_MIGRATIONS:-}
+      DISABLE_CRON_JOBS_REGISTRATION: ${DISABLE_CRON_JOBS_REGISTRATION:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:3000/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 40s
+    restart: unless-stopped
+
+  worker:
+    image: twentycrm/twenty:v2.70.0
+    command: ["yarn", "worker:prod"]
+    volumes:
+      - server-local-data:/app/packages/twenty-server/.local-storage
+    environment:
+      <<: *twenty-env
+      DISABLE_DB_MIGRATIONS: "true"
+      DISABLE_CRON_JOBS_REGISTRATION: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./postgres/init-hub-db.sh:/docker-entrypoint-initdb.d/02-hub-db.sh:ro
+    environment:
+      POSTGRES_DB: ${PG_DATABASE_NAME:-default}
+      POSTGRES_PASSWORD: ${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD}
+      POSTGRES_USER: ${PG_DATABASE_USER:-postgres}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_DATABASE_USER:-postgres} -h localhost -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8
+    command: ["redis-server", "--maxmemory-policy", "noeviction", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  hub:
+    image: instacertify-hub:local
+    build:
+      context: ../apps/instacertify-hub
+    ports:
+      - "127.0.0.1:${HUB_HTTP_PORT:-4000}:3001"
+    environment:
+      NODE_ENV: production
+      HUB_PORT: 3001
+      HUB_DATABASE_URL: postgres://${PG_DATABASE_USER:-postgres}:${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD}@db:5432/hub
+      REDIS_URL: redis://redis:6379
+      HUB_QUEUE_PREFIX: instacertify-hub
+      HUB_CORS_ORIGINS: ${HUB_CORS_ORIGINS:-}
+      MIGRATIONS_DIR: /app/migrations
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3001/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  portal:
+    build:
+      context: ../apps/customer-portal
+    ports:
+      - "127.0.0.1:${PORTAL_HTTP_PORT:-3100}:3002"
+    environment:
+      NODE_ENV: production
+      PORT: 3002
+      HOSTNAME: 0.0.0.0
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3002/api/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  seed-admin:
+    image: instacertify-hub:local
+    environment:
+      HUB_DATABASE_URL: postgres://${PG_DATABASE_USER:-postgres}:${PG_DATABASE_PASSWORD:?Set PG_DATABASE_PASSWORD}@db:5432/hub
+      MIGRATIONS_DIR: /app/migrations
+      TWENTY_SERVER_URL: http://server:3000
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:?Set SEED_ADMIN_EMAIL}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?Set SEED_ADMIN_PASSWORD}
+      SEED_WORKSPACE_NAME: ${SEED_WORKSPACE_NAME:-Instacertify}
+    command: ["node", "dist/cli/seed-twenty-admin.js"]
+    depends_on:
+      db:
+        condition: service_healthy
+      server:
+        condition: service_healthy
+      worker:
+        condition: service_started
+    restart: "no"
+
+volumes:
+  db-data:
+  server-local-data:
+  redis-data:
